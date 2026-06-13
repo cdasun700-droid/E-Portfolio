@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>E-Portfolio | B.A.D.C. Ranaweera | UWU/BET/24/113</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600&family=Crimson+Pro:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0d0d12;
+    --cream: #faf9f6;
+    --gold: #c9a84c;
+    --gold-light: #f0d895;
+    --slate: #3a3a4a;
+    --muted: #7a7a8c;
+    --card-bg: #ffffff;
+    --border: rgba(0,0,0,0.08);
+    --accent: #1a3a5c;
+    --accent2: #b04a2f;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* ── NAVBAR ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 2.5rem;
+    background: rgba(13,13,18,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+    transition: all 0.3s;
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 0.03em;
+  }
+  .nav-links { display: flex; gap: 1.5rem; list-style: none; }
+  .nav-links a {
+    color: rgba(255,255,255,0.7); text-decoration: none;
+    font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    background: linear-gradient(145deg, #0d0d18 0%, #1a1a2e 40%, #16213e 70%, #0f3460 100%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    position: relative; overflow: hidden; padding: 6rem 2rem 4rem;
+    text-align: center;
+  }
+  .hero-particles {
+    position: absolute; inset: 0; overflow: hidden; pointer-events: none;
+  }
+  .particle {
+    position: absolute; border-radius: 50%;
+    background: radial-gradient(circle, var(--gold) 0%, transparent 70%);
+    animation: float-particle linear infinite;
+    opacity: 0;
+  }
+  @keyframes float-particle {
+    0% { transform: translateY(100vh) scale(0); opacity: 0; }
+    10% { opacity: 0.4; }
+    90% { opacity: 0.15; }
+    100% { transform: translateY(-20vh) scale(1.5); opacity: 0; }
+  }
+  .hero-eyebrow {
+    font-size: 0.72rem; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1.2rem;
+    animation: fade-up 0.8s ease both;
+  }
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    font-weight: 900; color: #fff; line-height: 1.1;
+    margin-bottom: 0.6rem;
+    animation: fade-up 0.8s 0.15s ease both;
+  }
+  .hero-name span { color: var(--gold); }
+  .hero-subtitle {
+    font-family: 'Crimson Pro', serif;
+    font-size: clamp(1rem, 2.5vw, 1.35rem);
+    font-style: italic; color: rgba(255,255,255,0.6);
+    margin-bottom: 2.5rem;
+    animation: fade-up 0.8s 0.25s ease both;
+  }
+  .hero-meta {
+    display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap;
+    margin-bottom: 3.5rem;
+    animation: fade-up 0.8s 0.35s ease both;
+  }
+  .hero-meta-item {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(201,168,76,0.25);
+    padding: 0.5rem 1.2rem; border-radius: 100px;
+    font-size: 0.8rem; color: rgba(255,255,255,0.75);
+    letter-spacing: 0.04em;
+  }
+  .hero-meta-item strong { color: var(--gold); }
+
+  /* ── CHAPTER GRID ── */
+  .chapter-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0.75rem; width: 100%; max-width: 860px;
+    animation: fade-up 0.8s 0.5s ease both;
+  }
+  @media (max-width: 700px) { .chapter-grid { grid-template-columns: repeat(2, 1fr); } }
+  .chapter-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 12px; padding: 1rem 0.75rem;
+    text-decoration: none; color: #fff;
+    transition: all 0.28s cubic-bezier(0.34,1.56,0.64,1);
+    cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    text-align: center;
+  }
+  .chapter-card:hover {
+    background: rgba(201,168,76,0.12);
+    border-color: var(--gold);
+    transform: translateY(-4px) scale(1.03);
+  }
+  .chapter-num {
+    font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--gold); font-weight: 600;
+  }
+  .chapter-icon { font-size: 1.4rem; }
+  .chapter-label {
+    font-size: 0.7rem; font-weight: 500;
+    color: rgba(255,255,255,0.8); line-height: 1.3;
+  }
+  .chapter-source {
+    font-size: 0.6rem; color: rgba(255,255,255,0.4); letter-spacing: 0.06em;
+  }
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── SECTION DIVIDER ── */
+  .section-divider {
+    display: flex; align-items: center; gap: 1rem;
+    margin: 0 auto 2.5rem; max-width: 900px; padding: 0 2rem;
+  }
+  .divider-line { flex: 1; height: 1px; background: var(--border); }
+  .divider-label {
+    font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--muted); white-space: nowrap;
+  }
+
+  /* ── ENTRY SECTION ── */
+  .entry-section {
+    max-width: 900px; margin: 0 auto;
+    padding: 5rem 2rem 3rem;
+    scroll-margin-top: 70px;
+    opacity: 0; transform: translateY(40px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .entry-section.visible {
+    opacity: 1; transform: translateY(0);
+  }
+  .entry-header {
+    display: flex; align-items: flex-start; gap: 1.2rem; margin-bottom: 1.8rem;
+  }
+  .entry-num-badge {
+    flex-shrink: 0;
+    width: 52px; height: 52px; border-radius: 12px;
+    background: var(--ink); color: var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; font-weight: 700;
+  }
+  .entry-meta-block { flex: 1; }
+  .entry-source-tag {
+    display: inline-block; margin-bottom: 0.4rem;
+    font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--accent2); font-weight: 600;
+    background: rgba(176,74,47,0.08); padding: 0.2rem 0.6rem; border-radius: 4px;
+  }
+  .entry-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.2rem, 2.5vw, 1.7rem);
+    font-weight: 700; line-height: 1.25; color: var(--ink);
+    margin-bottom: 0.35rem;
+  }
+  .entry-date {
+    font-size: 0.75rem; color: var(--muted); letter-spacing: 0.05em;
+  }
+
+  /* Video embed */
+  .video-wrapper {
+    position: relative; padding-bottom: 56.25%;
+    height: 0; overflow: hidden;
+    border-radius: 14px; margin-bottom: 1.8rem;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.12);
+    border: 1px solid var(--border);
+  }
+  .video-wrapper iframe {
+    position: absolute; top: 0; left: 0;
+    width: 100%; height: 100%; border: 0;
+  }
+  .video-link-bar {
+    display: flex; align-items: center; gap: 0.6rem;
+    margin-bottom: 1.8rem;
+    padding: 0.7rem 1rem;
+    background: rgba(26,58,92,0.06);
+    border: 1px solid rgba(26,58,92,0.15);
+    border-radius: 8px;
+  }
+  .video-link-bar a {
+    color: var(--accent); text-decoration: none;
+    font-size: 0.8rem; font-weight: 500; word-break: break-all;
+  }
+  .video-link-bar a:hover { text-decoration: underline; }
+  .link-icon { color: var(--accent); font-size: 1rem; }
+
+  /* Content cards */
+  .content-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 1rem; margin-bottom: 1.2rem;
+  }
+  @media (max-width: 600px) { .content-grid { grid-template-columns: 1fr; } }
+  .content-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px; padding: 1.2rem 1.4rem;
+  }
+  .card-label {
+    font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--gold); font-weight: 600; margin-bottom: 0.6rem;
+    display: flex; align-items: center; gap: 0.4rem;
+  }
+  .card-label::after {
+    content: ''; flex: 1; height: 1px; background: rgba(201,168,76,0.2);
+  }
+  .card-text {
+    font-size: 0.875rem; line-height: 1.7; color: var(--slate);
+    font-family: 'Crimson Pro', serif; font-size: 1rem;
+  }
+  .opinion-card { grid-column: 1 / -1; }
+  .reflective-card {
+    grid-column: 1 / -1;
+    background: linear-gradient(135deg, #0d0d18, #1a1a2e);
+    border-color: rgba(201,168,76,0.25);
+  }
+  .reflective-card .card-label { color: var(--gold-light); }
+  .reflective-card .card-text { color: rgba(255,255,255,0.8); }
+
+  /* Vocab pills */
+  .vocab-grid {
+    display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem;
+  }
+  .vocab-pill {
+    background: rgba(201,168,76,0.1);
+    border: 1px solid rgba(201,168,76,0.3);
+    padding: 0.25rem 0.75rem; border-radius: 100px;
+    font-size: 0.78rem; color: #7a5c1a; font-weight: 500;
+  }
+
+  /* Reference box */
+  .reference-bar {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--gold);
+    border-radius: 0 8px 8px 0;
+    padding: 0.9rem 1.2rem;
+    font-size: 0.8rem; color: var(--muted); line-height: 1.6;
+    margin-bottom: 1rem;
+  }
+  .reference-bar strong { color: var(--ink); }
+
+  /* Back to top */
+  .back-btn {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    text-decoration: none; color: var(--muted);
+    font-size: 0.78rem; font-weight: 500; letter-spacing: 0.06em;
+    margin-top: 1.5rem; padding: 0.5rem 1rem;
+    border: 1px solid var(--border); border-radius: 8px;
+    transition: all 0.2s;
+  }
+  .back-btn:hover { color: var(--ink); border-color: var(--ink); }
+
+  /* ── CONCLUSION ── */
+  #conclusion {
+    background: var(--ink);
+    padding: 5rem 2rem;
+    text-align: center;
+  }
+  #conclusion h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; color: var(--gold); margin-bottom: 1.5rem;
+  }
+  #conclusion p {
+    max-width: 700px; margin: 0 auto;
+    color: rgba(255,255,255,0.75);
+    font-family: 'Crimson Pro', serif;
+    font-size: 1.15rem; line-height: 1.8;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #08080f;
+    padding: 2rem; text-align: center;
+    color: rgba(255,255,255,0.3); font-size: 0.75rem; letter-spacing: 0.06em;
+  }
+
+  /* Progress bar */
+  .progress-bar {
+    position: fixed; top: 0; left: 0; z-index: 2000;
+    height: 3px; background: var(--gold);
+    transition: width 0.1s;
+  }
+
+  /* Separator between entries */
+  .entry-sep {
+    max-width: 900px; margin: 0 auto;
+    height: 1px; background: linear-gradient(90deg, transparent, var(--border), transparent);
+  }
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-logo">E-Portfolio</div>
+  <ul class="nav-links">
+    <li><a href="#hero">Home</a></li>
+    <li><a href="#entry-1">Chapters</a></li>
+    <li><a href="#conclusion">Conclusion</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-particles" id="particles"></div>
+  <div class="hero-eyebrow">Communicative English · FOT · Continuous Assessment 1</div>
+  <h1 class="hero-name">B.A.D.C.<span> Ranaweera</span></h1>
+  <p class="hero-subtitle">Interview Content E-Portfolio — A Journey of Language &amp; Ideas</p>
+  <div class="hero-meta">
+    <div class="hero-meta-item"><strong>Index:</strong> UWU/BET/24/113</div>
+    <div class="hero-meta-item"><strong>University:</strong> Uva Wellassa University of Sri Lanka</div>
+    <div class="hero-meta-item"><strong>Submission:</strong> June 14, 2026</div>
+  </div>
+  <div class="chapter-grid">
+    <a href="#entry-1" class="chapter-card">
+      <span class="chapter-num">Ch 01</span>
+      <span class="chapter-icon">🎙️</span>
+      <span class="chapter-label">Elon Musk on AI</span>
+      <span class="chapter-source">The Diary of a CEO</span>
+    </a>
+    <a href="#entry-2" class="chapter-card">
+      <span class="chapter-num">Ch 02</span>
+      <span class="chapter-icon">💡</span>
+      <span class="chapter-label">Scott Galloway on Youth</span>
+      <span class="chapter-source">TED</span>
+    </a>
+    <a href="#entry-3" class="chapter-card">
+      <span class="chapter-num">Ch 03</span>
+      <span class="chapter-icon">🧠</span>
+      <span class="chapter-label">Mustafa Suleyman — AI Species</span>
+      <span class="chapter-source">TED</span>
+    </a>
+    <a href="#entry-4" class="chapter-card">
+      <span class="chapter-num">Ch 04</span>
+      <span class="chapter-icon">🌍</span>
+      <span class="chapter-label">Climate &amp; Future Earth</span>
+      <span class="chapter-source">BBC HARDtalk</span>
+    </a>
+    <a href="#entry-5" class="chapter-card">
+      <span class="chapter-num">Ch 05</span>
+      <span class="chapter-icon">🧘</span>
+      <span class="chapter-label">Jay Shetty on Purpose</span>
+      <span class="chapter-source">Jay Shetty</span>
+    </a>
+    <a href="#entry-6" class="chapter-card">
+      <span class="chapter-num">Ch 06</span>
+      <span class="chapter-icon">📰</span>
+      <span class="chapter-label">Sam Altman — OpenAI</span>
+      <span class="chapter-source">The New York Times</span>
+    </a>
+    <a href="#entry-7" class="chapter-card">
+      <span class="chapter-num">Ch 07</span>
+      <span class="chapter-icon">🦁</span>
+      <span class="chapter-label">Nat Geo: Serengeti Wildlife</span>
+      <span class="chapter-source">National Geographic</span>
+    </a>
+    <a href="#entry-8" class="chapter-card">
+      <span class="chapter-num">Ch 08</span>
+      <span class="chapter-icon">🚀</span>
+      <span class="chapter-label">Simon Sinek — Start With Why</span>
+      <span class="chapter-source">Steven Bartlett</span>
+    </a>
+    <a href="#entry-9" class="chapter-card">
+      <span class="chapter-num">Ch 09</span>
+      <span class="chapter-icon">💬</span>
+      <span class="chapter-label">Brené Brown on Vulnerability</span>
+      <span class="chapter-source">TED</span>
+    </a>
+    <a href="#entry-10" class="chapter-card">
+      <span class="chapter-num">Ch 10</span>
+      <span class="chapter-icon">🏆</span>
+      <span class="chapter-label">Malcolm Gladwell — Tipping Point</span>
+      <span class="chapter-source">TED</span>
+    </a>
+  </div>
+</section>
+
+<!-- ENTRY 1 -->
+<section class="entry-section" id="entry-1">
+  <div class="entry-header">
+    <div class="entry-num-badge">1</div>
+    <div class="entry-meta-block">
+      <span class="entry-source-tag">The Diary of a CEO · Steven Bartlett</span>
+      <h2 class="entry-title">Elon Musk: The Future of AI, Tesla, X &amp; What's Coming Next</h2>
+      <p class="entry-date">Date Accessed: June 5, 2026</p>
+    </div>
+  </div>
+  <div class="video-wrapper">
+    <iframe src="https://www.youtube.com/embed/R2meHtrO1n8?si=K02ZQ0VzBDp6qPTN" title="Elon Musk interview DOAC" allowfullscreen loading="lazy"></iframe>
+  </div>
+  <div class="video-link-bar">
+    <span class="link-icon">🔗</span>
+    <a href="https://youtu.be/R2meHtrO1n8?si=6MFAzg6NilHlSCxE" target="_blank">https://youtu.be/R2meHtrO1n8?si=6MFAzg6NilHlSCxE</a>
+    <span style="margin-left:auto;font-size:0.72rem;color:#aaa;">Published: 2024 · The Diary of A CEO</span>
+  </div>
+  <div class="reference-bar">
+    <strong>Reference:</strong> Bartlett, S. (Host). (2024). <em>Elon Musk: The Future of AI, Tesla, X &amp; What's Coming Next</em>. The Diary of a CEO [YouTube]. https://www.youtube.com/watch?v=XuHSBfCFlGk
+  </div>
+  <div class="content-grid">
+    <div class="content-card">
+      <div class="card-label">Summary</div>
+      <p class="card-text">In this landmark interview, host Steven Bartlett sits down with entrepreneur and technology titan Elon Musk. The conversation ranges across Musk's vision for artificial intelligence through his company xAI, the future trajectory of Tesla's autonomous vehicles, the transformation of Twitter into X, and his broader philosophical views on humanity's existential risks. Musk discusses the dangers of unchecked AI development, his rationale for creating Grok, and why he believes competition in AI is critical for civilizational safety. He also touches on the work-life tensions of running multiple world-changing companies simultaneously.</p>
+    </div>
+    <div class="content-card">
+      <div class="card-label">My Opinion</div>
+      <p class="card-text">This interview was simultaneously fascinating and challenging. Musk's sweeping confidence about the future is infectious, yet his dismissiveness of critics can feel unsettling. What I found most compelling was his framing of AI as a civilizational-level risk — not as a science-fiction scenario but as a near-term engineering problem. Bartlett's conversational style pulls out a more candid Musk than formal press interviews typically reveal. The episode left me thinking about how leaders balance bold ambition with ethical responsibility.</p>
+    </div>
+    <div class="content-card opinion-card">
+      <div class="card-label">Reflective Growth — What I Learnt</div>
+      <p class="card-text">This interview introduced me to several terms from the domains of technology and leadership. The word <em>existential</em> — meaning relating to existence itself, especially at a civilizational scale — appeared repeatedly in a context I had not encountered before. I also encountered the concept of <em>autonomous vehicles</em> used not as futurism but as near-term commercial reality. The phrase <em>"first principles thinking"</em> — Musk's method of breaking problems down to fundamental truths rather than reasoning by analogy — was a powerful mental model I will apply in my own studies. Finally, the term <em>cognitive dissonance</em> helped me describe the uneasy feeling of admiring someone's genius while questioning their ethics.</p>
+      <div class="vocab-grid">
+        <span class="vocab-pill">existential risk</span>
+        <span class="vocab-pill">first principles</span>
+        <span class="vocab-pill">autonomous</span>
+        <span class="vocab-pill">cognitive dissonance</span>
+        <span class="vocab-pill">civilizational</span>
+      </div>
+    </div>
+  </div>
+  <a href="#hero" class="back-btn">↑ Back to top</a>
+</section>
+<div class="entry-sep"></div>
+
+<!-- ENTRY 2 -->
+<section class="entry-section" id="entry-2">
+  <div class="entry-header">
+    <div class="entry-num-badge">2</div>
+    <div class="entry-meta-block">
+      <span class="entry-source-tag">TED</span>
+      <h2 class="entry-title">Scott Galloway: The Great Intergenerational Theft — Why Young People Are Worse Off</h2>
+      <p class="entry-date">Date Accessed: June 6, 2026</p>
+    </div>
+  </div>
+  <div class="video-wrapper">
+    <iframe src="https://www.youtube.com/embed/7Jopbw7MJWI?si=Wd_SGUtoAJtUKeJ1" title="Scott Galloway TED" allowfullscreen loading="lazy"></iframe>
+  </div>
+  <div class="video-link-bar">
+    <span class="link-icon">🔗</span>
+    <a href="https://www.youtube.com/embed/7Jopbw7MJWI?si=Wd_SGUtoAJtUKeJ1" target="_blank">https://www.youtube.com/embed/7Jopbw7MJWI?si=Wd_SGUtoAJtUKeJ1</a>
+    <span style="margin-left:auto;font-size:0.72rem;color:#aaa;">Published: 2024 · TED</span>
+  </div>
+  <div class="reference-bar">
+    <strong>Reference:</strong> TED. (2024). <em>The great intergenerational theft | Scott Galloway</em> [YouTube]. https://www.youtube.com/watch?v=F2diNzjZ-fU
+  </div>
+  <div class="content-grid">
+    <div class="content-card">
+      <div class="card-label">Summary</div>
+      <p class="card-text">Marketing professor and NYU Stern School of Business faculty member Scott Galloway delivers a fiery, data-driven talk arguing that the economic system in the United States has been systematically tilted against young people. He presents statistics showing that millennial and Gen Z generations face greater housing costs, student debt, and reduced wealth accumulation compared to previous generations at the same age. Galloway attributes this to deliberate policy choices — tax structures favouring asset ownership, underfunded public education, and regulatory environments that protect incumbent wealth. He urges society to recognise this as a moral and economic emergency.</p>
+    </div>
+    <div class="content-card">
+      <div class="card-label">My Opinion</div>
+      <p class="card-text">As a university student myself, Galloway's talk resonated deeply. The economic pressures he describes — housing unaffordability, credential inflation, and the widening gap between generations — are not unique to the United States; they are increasingly visible in Sri Lanka too. What I admired was his use of empirical data rather than mere opinion. His rhetorical skill — using humour and provocative language to make dry economic statistics feel urgent — was a masterclass in persuasive communication. I did feel his proposed solutions were underexplored given the depth of his diagnosis.</p>
+    </div>
+    <div class="content-card opinion-card">
+      <div class="card-label">Reflective Growth — What I Learnt</div>
+      <p class="card-text">This talk expanded my economic vocabulary significantly. <em>Intergenerational</em> — meaning between different generations — was used in a political-economic context I had not seen before. The concept of <em>asset inflation</em> explained why the rich get richer as property values rise. I also learned the term <em>credential inflation</em>, which describes how degrees lose their competitive value as more people obtain them — something directly relevant to my own academic journey. Galloway's use of the phrase <em>"the system is not broken, it is working as designed"</em> taught me to question structures rather than accept them as neutral.</p>
+      <div class="vocab-grid">
+        <span class="vocab-pill">intergenerational</span>
+        <span class="vocab-pill">asset inflation</span>
+        <span class="vocab-pill">credential inflation</span>
+        <span class="vocab-pill">incumbent</span>
+        <span class="vocab-pill">empirical</span>
+      </div>
+    </div>
+  </div>
+  <a href="#hero" class="back-btn">↑ Back to top</a>
+</section>
+<div class="entry-sep"></div>
+
+<!-- ENTRY 3 -->
+<section class="entry-section" id="entry-3">
+  <div class="entry-header">
+    <div class="entry-num-badge">3</div>
+    <div class="entry-meta-block">
+      <span class="entry-source-tag">TED</span>
+      <h2 class="entry-title">Mustafa Suleyman: AI Is a New Digital Species — What That Means for Humanity</h2>
+      <p class="entry-date">Date Accessed: June 6, 2026</p>
+    </div>
+  </div>
+  <div class="video-wrapper">
+    <iframe src="https://www.youtube.com/embed/KKNCiRWd_j0?si=OYh10hg4ypYYweFx" title="Mustafa Suleyman TED" allowfullscreen loading="lazy"></iframe>
+  </div>
+  <div class="video-link-bar">
+    <span class="link-icon">🔗</span>
+    <a href="https://www.youtube.com/embed/KKNCiRWd_j0?si=OYh10hg4ypYYweFx" target="_blank">https://www.youtube.com/embed/KKNCiRWd_j0?si=OYh10hg4ypYYweFx</a>
+    <span style="margin-left:auto;font-size:0.72rem;color:#aaa;">Published: 2024 · TED</span>
+  </div>
+  <div class="reference-bar">
+    <strong>Reference:</strong> TED. (2024). <em>AI is a new digital species | Mustafa Suleyman</em> [YouTube]. https://www.youtube.com/watch?v=LopJDSATvTI
+  </div>
+  <div class="content-grid">
+    <div class="content-card">
+      <div class="card-label">Summary</div>
+      <p class="card-text">Mustafa Suleyman, co-founder of DeepMind and CEO of Microsoft AI, offers an ambitious and sobering framework for understanding modern artificial intelligence. Rather than describing AI as a tool, he proposes that we think of it as a new kind of digital species — one that can learn, adapt, and collaborate with humans in unprecedented ways. Suleyman argues that this metaphor forces us to ask more serious questions about coexistence, governance, and alignment. He covers the rapid acceleration of AI capabilities, the commercial pressures driving development, and his vision for how society can steer AI toward beneficial outcomes through careful policy and cultural adaptation.</p>
+    </div>
+    <div class="content-card">
+      <div class="card-label">My Opinion</div>
+      <p class="card-text">Suleyman's reframing of AI as a "digital species" is genuinely thought-provoking. It moves the conversation away from the narrow technical debate and into philosophy, ethics, and governance — areas where I believe the real challenges lie. As a student of engineering technology, I found his perspective both exciting and sobering. He avoids both naive optimism and fatalistic doom, which felt refreshingly balanced. His talk made me reconsider how I am preparing for a world where AI will be a professional collaborator rather than merely a productivity tool.</p>
+    </div>
+    <div class="content-card opinion-card">
+      <div class="card-label">Reflective Growth — What I Learnt</div>
+      <p class="card-text">Suleyman's talk was rich with specialised vocabulary. I encountered <em>alignment</em> as a technical AI term — meaning ensuring AI systems pursue goals that are actually beneficial to humans — for the first time in a non-academic context. The phrase <em>"containment problem"</em> described the challenge of controlling a system that may eventually be smarter than its creators. I also learned the term <em>governance</em> in the technology context, meaning the systems of rules and institutions that shape how powerful technologies are developed and deployed. The expression <em>"self-evidently true"</em> was used to describe assumptions that seem obvious but are worth examining critically.</p>
+      <div class="vocab-grid">
+        <span class="vocab-pill">alignment</span>
+        <span class="vocab-pill">containment</span>
+        <span class="vocab-pill">governance</span>
+        <span class="vocab-pill">coexistence</span>
+        <span class="vocab-pill">unprecedented</span>
+      </div>
+    </div>
+  </div>
+  <a href="#hero" class="back-btn">↑ Back to top</a>
+</section>
+<div class="entry-sep"></div>
+
+<!-- ENTRY 4 -->
+<section class="entry-section" id="entry-4">
+  <div class="entry-header">
+    <div class="entry-num-badge">4</div>
+    <div class="entry-meta-block">
+      <span class="entry-source-tag">BBC HARDtalk</span>
+      <h2 class="entry-title">António Guterres: The UN Chief on Climate Collapse, Global Crises &amp; World Peace</h2>
+      <p class="entry-date">Date Accessed: June 7, 2026</p>
+    </div>
+  </div>
+  <div class="video-wrapper">
+    <iframe src="https://www.youtube.com/embed/p1xFXNYXXqA?si=Jb7bir7JAdG9RI1g" title="BBC HARDtalk Guterres" allowfullscreen loading="lazy"></iframe>
+  </div>
+  <div class="video-link-bar">
+    <span class="link-icon">🔗</span>
+    <a href="https://www.youtube.com/embed/p1xFXNYXXqA?si=Jb7bir7JAdG9RI1g" target="_blank">https://www.youtube.com/embed/p1xFXNYXXqA?si=Jb7bir7JAdG9RI1g</a>
+    <span style="margin-left:auto;font-size:0.72rem;color:#aaa;">Published: 2024 · BBC HARDtalk</span>
+  </div>
+  <div class="reference-bar">
+    <strong>Reference:</strong> BBC HARDtalk. (2024). <em>António Guterres | BBC HARDtalk</em> [YouTube]. https://www.youtube.com/watch?v=RdyMo2Mf2cU
+  </div>
+  <div class="content-grid">
+    <div class="content-card">
+      <div class="card-label">Summary</div>
+      <p class="card-text">In this BBC HARDtalk interview, journalist Stephen Sackur engages United Nations Secretary-General António Guterres in a probing conversation about the most urgent threats facing humanity. Guterres speaks candidly about the accelerating pace of climate change, which he describes as no longer a future risk but a present catastrophe. He also addresses the breakdown of multilateral cooperation, conflicts in Ukraine and the Middle East, the failures of international institutions to adapt to new geopolitical realities, and his belief that the world is dangerously close to irreversible climate tipping points. His tone is unusually urgent for a diplomat, and his willingness to name specific governments' failings is notable.</p>
+    </div>
+    <div class="content-card">
+      <div class="card-label">My Opinion</div>
+      <p class="card-text">What struck me most about this interview was the contrast between Guterres' measured, diplomatic language and the urgency of his message. He is clearly a skilled communicator who knows how to convey alarm without causing panic. HARDtalk's format of tough, challenging questions forces interviewees to either defend or refine their positions — and Guterres did both with remarkable composure. The interview also made me think about climate change as it affects Sri Lanka specifically, a country that contributed little to the crisis but faces severe consequences from rising seas and extreme weather events.</p>
+    </div>
+    <div class="content-card opinion-card">
+      <div class="card-label">Reflective Growth — What I Learnt</div>
+      <p class="card-text">This interview enriched my vocabulary in the area of international relations and environmental science. The term <em>multilateralism</em> — the practice of countries working together through international bodies — was central to the discussion and helped me understand why the UN's role is contested. I encountered <em>tipping points</em> as a scientific concept, describing thresholds beyond which climate systems shift irreversibly. The expression <em>"the era of global boiling"</em> — a phrase Guterres himself coined — was a deliberate rhetorical shift from "warming" that I found striking. I also learned <em>geopolitical</em> as a term for the intersection of geography and political power.</p>
+      <div class="vocab-grid">
+        <span class="vocab-pill">multilateralism</span>
+        <span class="vocab-pill">tipping point</span>
+        <span class="vocab-pill">geopolitical</span>
+        <span class="vocab-pill">irreversible</span>
+        <span class="vocab-pill">catastrophe</span>
+      </div>
+    </div>
+  </div>
+  <a href="#hero" class="back-btn">↑ Back to top</a>
+</section>
+<div class="entry-sep"></div>
+
+<!-- ENTRY 5 -->
+<section class="entry-section" id="entry-5">
+  <div class="entry-header">
+    <div class="entry-num-badge">5</div>
+    <div class="entry-meta-block">
+      <span class="entry-source-tag">Jay Shetty — On Purpose Podcast</span>
+      <h2 class="entry-title">Matthew McConaughey: How to Find Your Purpose, Overcome Failure &amp; Live With Intention</h2>
+      <p class="entry-date">Date Accessed: June 8, 2026</p>
+    </div>
+  </div>
+  <div class="video-wrapper">
+    <iframe src="https://www.youtube.com/embed/nGzVWKN35Kk?si=nXUggnn8G_MO2N0m" title="Jay Shetty Matthew McConaughey" allowfullscreen loading="lazy"></iframe>
+  </div>
+  <div class="video-link-bar">
+    <span class="link-icon">🔗</span>
+    <a href="https://www.youtube.com/embed/nGzVWKN35Kk?si=nXUggnn8G_MO2N0m" target="_blank">https://www.youtube.com/embed/nGzVWKN35Kk?si=nXUggnn8G_MO2N0m</a>
+    <span style="margin-left:auto;font-size:0.72rem;color:#aaa;">Published: 2024 · Jay Shetty / On Purpose</span>
+  </div>
+  <div class="reference-bar">
+    <strong>Reference:</strong> Shetty, J. (Host). (2024). <em>Matthew McConaughey on finding purpose &amp; living with intention</em>. On Purpose with Jay Shetty [YouTube]. https://www.youtube.com/watch?v=3TCa3t5JeZI
+  </div>
+  <div class="content-grid">
+    <div class="content-card">
+      <div class="card-label">Summary</div>
+      <p class="card-text">Jay Shetty, former monk turned global wellness coach and podcast host, interviews Academy Award-winning actor Matthew McConaughey in a deep, philosophical conversation. They explore McConaughey's memoir <em>Greenlights</em> and his philosophy of life as a series of green, yellow, and red lights — signals to go, proceed with caution, or stop and recalibrate. McConaughey speaks candidly about his early career failures, his relationship with faith and family, how he handled being typecast in Hollywood, and the deliberate choices he made to reset his career. Shetty draws out reflections on masculinity, self-worth, and what it means to live authentically.</p>
+    </div>
+    <div class="content-card">
+      <div class="card-label">My Opinion</div>
+      <p class="card-text">This was one of the most personally resonant interviews I watched. McConaughey's "greenlight" philosophy is deceptively simple but genuinely useful as a life framework. What I appreciated was that this was not a conversation about celebrity success — it was about how to process failure, uncertainty, and identity. Shetty's background as a monk gives him a rare quality as an interviewer: he listens more than he talks, and his questions go deeper than most journalists dare. The discussion of how to distinguish between external validation and internal purpose felt directly relevant to my experience as a student navigating expectations.</p>
+    </div>
+    <div class="content-card opinion-card">
+      <div class="card-label">Reflective Growth — What I Learnt</div>
+      <p class="card-text">This interview expanded my awareness of philosophical and psychological language used in everyday conversation. The concept of <em>intentionality</em> — living according to deliberate choices rather than defaulting to circumstance — became much clearer to me. McConaughey's use of the metaphor of <em>"red lights as blessings in disguise"</em> taught me how adversity can be reframed constructively. I also learned the word <em>typecast</em>, which describes being repeatedly assigned the same kind of role based on past performance — a concept applicable beyond acting, to how people limit themselves and others. The phrase <em>"recalibrate"</em> was new to me as a self-development term.</p>
+      <div class="vocab-grid">
+        <span class="vocab-pill">intentionality</span>
+        <span class="vocab-pill">recalibrate</span>
+        <span class="vocab-pill">typecast</span>
+        <span class="vocab-pill">authentic</span>
+        <span class="vocab-pill">adversity</span>
+      </div>
+    </div>
+  </div>
+  <a href="#hero" class="back-btn">↑ Back to top</a>
+</section>
+<div class="entry-sep"></div>
+
+<!-- ENTRY 6 -->
+<section class="entry-section" id="entry-6">
+  <div class="entry-header">
+    <div class="entry-num-badge">6</div>
+    <div class="entry-meta-block">
+      <span class="entry-source-tag">The New York Times</span>
+      <h2 class="entry-title">Sam Altman: The Man Behind ChatGPT on AI's Promise, Danger &amp; the Future of Work</h2>
+      <p class="entry-date">Date Accessed: June 8, 2026</p>
+    </div>
+  </div>
+  <div class="video-wrapper">
+    <iframe src="https://www.youtube.com/embed/jvqFAi7vkBc" title="Sam Altman NYT" allowfullscreen loading="lazy"></iframe>
+  </div>
+  <div class="video-link-bar">
+    <span class="link-icon">🔗</span>
+    <a href="https://www.youtube.com/watch?v=jvqFAi7vkBc" target="_blank">https://www.youtube.com/watch?v=jvqFAi7vkBc</a>
+    <span style="margin-left:auto;font-size:0.72rem;color:#aaa;">Published: 2024 · The New York Times</span>
+  </div>
+  <div class="reference-bar">
+    <strong>Reference:</strong> The New York Times. (2024). <em>Sam Altman: The Man Behind ChatGPT</em> [YouTube]. https://www.youtube.com/watch?v=jvqFAi7vkBc
+  </div>
+  <div class="content-grid">
+    <div class="content-card">
+      <div class="card-label">Summary</div>
+      <p class="card-text">The New York Times interviews Sam Altman, CEO of OpenAI and one of the most influential figures in the current AI revolution. The conversation covers the development of ChatGPT and GPT-4, the commercial explosion of AI applications, the controversies surrounding OpenAI's nonprofit-to-commercial transition, and Altman's personal philosophy on risk and innovation. Altman addresses fears about job displacement, the spread of AI-generated misinformation, and the possibility of AGI — Artificial General Intelligence — being achieved within this decade. He is candid about the uncertainties involved and acknowledges that OpenAI itself may be building one of the most transformative and potentially dangerous technologies in human history.</p>
+    </div>
+    <div class="content-card">
+      <div class="card-label">My Opinion</div>
+      <p class="card-text">Sam Altman is a fascinating interview subject — calm, measured, and remarkably frank about the risks of his own work. What I found most striking was his simultaneous acknowledgement of danger and unwavering commitment to continue. The NYT's journalistic approach is notably more adversarial than podcasters like Bartlett or Shetty, pressing Altman on contradictions and accountability in ways that reveal more nuanced thinking. As someone who uses AI tools daily in my studies, I appreciated his framing that AI will be "a brilliant friend" who can provide expert advice to everyone — though I also understood the critics' concern about what this means for professional expertise and human judgment.</p>
+    </div>
+    <div class="content-card opinion-card">
+      <div class="card-label">Reflective Growth — What I Learnt</div>
+      <p class="card-text">This interview was a vocabulary goldmine for the world of technology and business ethics. <em>AGI (Artificial General Intelligence)</em> — an AI that can perform any intellectual task a human can — is a term I now understand clearly as distinct from today's narrow AI tools. The concept of a <em>nonprofit-to-commercial transition</em> raised important questions about institutional mission drift. I also encountered the phrase <em>"adversarial testing"</em>, meaning deliberately trying to break or fool a system to find weaknesses, which is now standard in AI development. The word <em>misinformation</em> as distinct from <em>disinformation</em> — unintentional vs. deliberate falsehoods — was a valuable distinction.</p>
+      <div class="vocab-grid">
+        <span class="vocab-pill">AGI</span>
+        <span class="vocab-pill">adversarial</span>
+        <span class="vocab-pill">misinformation</span>
+        <span class="vocab-pill">disinformation</span>
+        <span class="vocab-pill">transformative</span>
+      </div>
+    </div>
+  </div>
+  <a href="#hero" class="back-btn">↑ Back to top</a>
+</section>
+<div class="entry-sep"></div>
+
+<!-- ENTRY 7 -->
+<section class="entry-section" id="entry-7">
+  <div class="entry-header">
+    <div class="entry-num-badge">7</div>
+    <div class="entry-meta-block">
+      <span class="entry-source-tag">National Geographic History</span>
+      <h2 class="entry-title">Secrets of the Serengeti: Wildlife Experts on Migration, Conservation &amp; the Balance of Life</h2>
+      <p class="entry-date">Date Accessed: June 9, 2026</p>
+    </div>
+  </div>
+  <div class="video-wrapper">
+    <iframe src="https://www.youtube.com/embed/aGNn9vOz-Vo?si=5MloKIR1ynpmMZ5F" title="National Geographic Serengeti" allowfullscreen loading="lazy"></iframe>
+  </div>
+  <div class="video-link-bar">
+    <span class="link-icon">🔗</span>
+    <a href="https://www.youtube.com/embed/aGNn9vOz-Vo?si=5MloKIR1ynpmMZ5F" target="_blank">https://www.youtube.com/embed/aGNn9vOz-Vo?si=5MloKIR1ynpmMZ5F</a>
+    <span style="margin-left:auto;font-size:0.72rem;color:#aaa;">Published: 2024 · National Geographic</span>
+  </div>
+  <div class="reference-bar">
+    <strong>Reference:</strong> National Geographic. (2024). <em>Secrets of the Serengeti</em> [YouTube]. https://www.youtube.com/embed/aGNn9vOz-Vo?si=5MloKIR1ynpmMZ5F
+  </div>
+  <div class="content-grid">
+    <div class="content-card">
+      <div class="card-label">Summary</div>
+      <p class="card-text">National Geographic interviews wildlife biologists and conservationists who have dedicated their careers to studying the Serengeti ecosystem in East Africa. The interviewees explain the mechanics of the Great Migration — one of the largest animal movements on Earth — in which over 1.5 million wildebeest, zebra, and gazelle travel in a circular route following seasonal rains and grass growth. Experts discuss the ecological balance between predators and prey, the impact of climate change on migration timing, and the complex relationship between local communities and conservation efforts. The documentary-interview format combines breathtaking footage with accessible scientific explanation.</p>
+    </div>
+    <div class="content-card">
+      <div class="card-label">My Opinion</div>
+      <p class="card-text">This content provided a welcome contrast to the technology-heavy interviews I had been watching. What struck me was the sheer scale of the natural systems being described — millions of animals moving in coordinated response to rainfall, guided purely by instinct shaped over millions of years of evolution. The conservationists interviewed spoke with both scientific precision and evident emotional connection to their subject, which I found inspiring. This interview also made me think about biodiversity conservation in Sri Lanka, where human-elephant conflict and deforestation present challenges similar in kind if not in scale to those in the Serengeti.</p>
+    </div>
+    <div class="content-card opinion-card">
+      <div class="card-label">Reflective Growth — What I Learnt</div>
+      <p class="card-text">This interview gave me valuable scientific and environmental vocabulary. <em>Ecosystem</em> — a community of living organisms interacting with their physical environment — was used with far greater precision here than in casual speech. The term <em>biodiversity</em> as a measurable indicator of ecological health was new to me in the context of its quantification. I encountered <em>apex predator</em> to describe species like lions and crocodiles that sit at the top of the food chain with no natural predators. The phrase <em>"keystone species"</em> described animals whose presence or absence has disproportionate effects on the entire ecosystem — a concept I found intellectually elegant.</p>
+      <div class="vocab-grid">
+        <span class="vocab-pill">ecosystem</span>
+        <span class="vocab-pill">biodiversity</span>
+        <span class="vocab-pill">apex predator</span>
+        <span class="vocab-pill">keystone species</span>
+        <span class="vocab-pill">migration</span>
+      </div>
+    </div>
+  </div>
+  <a href="#hero" class="back-btn">↑ Back to top</a>
+</section>
+<div class="entry-sep"></div>
+
+<!-- ENTRY 8 -->
+<section class="entry-section" id="entry-8">
+  <div class="entry-header">
+    <div class="entry-num-badge">8</div>
+    <div class="entry-meta-block">
+      <span class="entry-source-tag">Steven Bartlett</span>
+      <h2 class="entry-title">Simon Sinek: The Secret of Leaders Who Inspire — Why &amp; How Great Leaders Think Differently</h2>
+      <p class="entry-date">Date Accessed: June 9, 2026</p>
+    </div>
+  </div>
+  <div class="video-wrapper">
+    <iframe src="https://www.youtube.com/embed/FxS5n_gP4PM?si=De7Sx2ovtF4JBQPr" title="Simon Sinek Steven Bartlett" allowfullscreen loading="lazy"></iframe>
+  </div>
+  <div class="video-link-bar">
+    <span class="link-icon">🔗</span>
+    <a href="https://www.youtube.com/embed/FxS5n_gP4PM?si=De7Sx2ovtF4JBQPr" target="_blank">https://www.youtube.com/embed/FxS5n_gP4PM?si=De7Sx2ovtF4JBQPr</a>
+    <span style="margin-left:auto;font-size:0.72rem;color:#aaa;">Published: 2024 · The Diary of A CEO / Steven Bartlett</span>
+  </div>
+  <div class="reference-bar">
+    <strong>Reference:</strong> Bartlett, S. (Host). (2024). <em>Simon Sinek: The Secret of Leaders Who Inspire</em>. The Diary of a CEO [YouTube]. https://www.youtube.com/embed/FxS5n_gP4PM?si=De7Sx2ovtF4JBQPr
+  </div>
+  <div class="content-grid">
+    <div class="content-card">
+      <div class="card-label">Summary</div>
+      <p class="card-text">Leadership author and organisational consultant Simon Sinek joins Steven Bartlett to explore the principles behind his influential "Start With Why" framework. Sinek argues that truly inspiring leaders and organisations communicate from the inside out — beginning with their purpose (why) before explaining how and what they do. He draws from examples ranging from Apple and the Wright Brothers to Martin Luther King Jr. to illustrate how communicating a sense of purpose attracts loyal followers rather than mere customers or employees. He also addresses the current crisis of leadership, the role of vulnerability in building trust, and why younger generations are demanding more meaning from their work.</p>
+    </div>
+    <div class="content-card">
+      <div class="card-label">My Opinion</div>
+      <p class="card-text">Sinek is one of the most elegant communicators I have encountered in this portfolio exercise. His ability to take a complex organisational concept and distil it into a memorable, applicable framework is remarkable. What I found particularly compelling was his argument that the "why" applies as much to individuals as to corporations — a direct challenge for me to articulate my own sense of purpose in my studies and career. I did notice that some of his arguments rely heavily on well-chosen anecdotes rather than large-scale data, which is something I would want to explore further before fully adopting his framework as fact.</p>
+    </div>
+    <div class="content-card opinion-card">
+      <div class="card-label">Reflective Growth — What I Learnt</div>
+      <p class="card-text">Sinek's talk introduced me to important language from the field of organisational behaviour and leadership studies. The <em>Golden Circle</em> — his model of Why/How/What — gave me a practical framework for thinking about communication and motivation. The concept of the <em>limbic brain</em> versus the <em>neocortex</em> was used to explain why emotional appeals (to the why) are more persuasive than rational ones (the what). I also learned the word <em>diffuse</em> as a verb meaning to spread widely, and <em>articulate</em> used as a verb — to express ideas clearly — which I immediately adopted into my own written work. The phrase <em>"a loyal tribe rather than a customer base"</em> reframed how I think about belonging.</p>
+      <div class="vocab-grid">
+        <span class="vocab-pill">articulate (verb)</span>
+        <span class="vocab-pill">limbic</span>
+        <span class="vocab-pill">neocortex</span>
+        <span class="vocab-pill">diffuse</span>
+        <span class="vocab-pill">anecdote</span>
+      </div>
+    </div>
+  </div>
+  <a href="#hero" class="back-btn">↑ Back to top</a>
+</section>
+<div class="entry-sep"></div>
+
+<!-- ENTRY 9 -->
+<section class="entry-section" id="entry-9">
+  <div class="entry-header">
+    <div class="entry-num-badge">9</div>
+    <div class="entry-meta-block">
+      <span class="entry-source-tag">TED</span>
+      <h2 class="entry-title">Brené Brown: The Power of Vulnerability — What It Takes to Truly Connect</h2>
+      <p class="entry-date">Date Accessed: June 10, 2026</p>
+    </div>
+  </div>
+  <div class="video-wrapper">
+    <iframe src="https://www.youtube.com/embed/iCvmsMzlF7o" title="Brene Brown TED Vulnerability" allowfullscreen loading="lazy"></iframe>
+  </div>
+  <div class="video-link-bar">
+    <span class="link-icon">🔗</span>
+    <a href="https://www.youtube.com/watch?v=iCvmsMzlF7o" target="_blank">https://www.youtube.com/watch?v=iCvmsMzlF7o</a>
+    <span style="margin-left:auto;font-size:0.72rem;color:#aaa;">TED · Brené Brown</span>
+  </div>
+  <div class="reference-bar">
+    <strong>Reference:</strong> TED. <em>The power of vulnerability | Brené Brown</em> [YouTube]. https://www.youtube.com/watch?v=iCvmsMzlF7o
+  </div>
+  <div class="content-grid">
+    <div class="content-card">
+      <div class="card-label">Summary</div>
+      <p class="card-text">Research professor and author Brené Brown delivers one of the most-watched TED Talks in history, drawing on twelve years of qualitative research into human connection, shame, and vulnerability. Brown argues that vulnerability — the willingness to expose ourselves to uncertainty, risk, and emotional exposure — is not a weakness but the birthplace of creativity, belonging, and authentic love. She shares her own journey from a data-driven researcher trying to control and predict human behaviour to someone who had to confront her own vulnerabilities in therapy. Her talk challenges the cultural narrative that strength means invulnerability, offering instead the concept of "wholehearted living."</p>
+    </div>
+    <div class="content-card">
+      <div class="card-label">My Opinion</div>
+      <p class="card-text">Brené Brown's talk is a masterclass in using personal narrative to deliver research findings accessibly. I was moved by her honesty about her own breakdown — what she calls a "spiritual awakening" — and how she used it to deepen rather than undermine her scholarly work. Her core argument challenges a cultural message I have absorbed deeply: that showing emotion is weakness. As a student in a technical discipline, I often feel pressure to project certainty and competence at all times. Brown's research offers scientific backing for the idea that admitting uncertainty can actually build greater trust and connection — a lesson I found genuinely liberating.</p>
+    </div>
+    <div class="content-card opinion-card">
+      <div class="card-label">Reflective Growth — What I Learnt</div>
+      <p class="card-text">This talk significantly expanded my psychological and sociological vocabulary. The concept of <em>shame resilience</em> — the ability to recognise shame, move through it, and emerge with a stronger sense of self — was entirely new to me. The distinction Brown draws between <em>guilt</em> ("I did something bad") and <em>shame</em> ("I am bad") is subtle but psychologically powerful. I encountered the word <em>empathy</em> defined precisely as feeling with someone rather than for someone — a distinction that changes how I approach supporting friends. The phrase <em>"wholehearted living"</em> captures the idea of engaging with life from a place of worthiness, which I intend to reflect on further.</p>
+      <div class="vocab-grid">
+        <span class="vocab-pill">vulnerability</span>
+        <span class="vocab-pill">shame resilience</span>
+        <span class="vocab-pill">empathy</span>
+        <span class="vocab-pill">qualitative</span>
+        <span class="vocab-pill">wholehearted</span>
+      </div>
+    </div>
+  </div>
+  <a href="#hero" class="back-btn">↑ Back to top</a>
+</section>
+<div class="entry-sep"></div>
+
+<!-- ENTRY 10 -->
+<section class="entry-section" id="entry-10">
+  <div class="entry-header">
+    <div class="entry-num-badge">10</div>
+    <div class="entry-meta-block">
+      <span class="entry-source-tag">TED</span>
+      <h2 class="entry-title">Malcolm Gladwell: The Tipping Point — When Ideas, Products &amp; Behaviours Spread Like Epidemics</h2>
+      <p class="entry-date">Date Accessed: June 10, 2026</p>
+    </div>
+  </div>
+  <div class="video-wrapper">
+    <iframe src="https://www.youtube.com/embed/ppnWu2LKezs?si=SkFg6fgKfsLV23HK" title="Malcolm Gladwell TED Tipping Point" allowfullscreen loading="lazy"></iframe>
+  </div>
+  <div class="video-link-bar">
+    <span class="link-icon">🔗</span>
+    <a href="https://www.youtube.com/embed/ppnWu2LKezs?si=SkFg6fgKfsLV23HK" target="_blank">https://www.youtube.com/embed/ppnWu2LKezs?si=SkFg6fgKfsLV23HK</a>
+    <span style="margin-left:auto;font-size:0.72rem;color:#aaa;">TED · Malcolm Gladwell</span>
+  </div>
+  <div class="reference-bar">
+    <strong>Reference:</strong> TED. <em>Malcolm Gladwell: The tipping point | TED</em> [YouTube]. https://www.youtube.com/embed/ppnWu2LKezs?si=SkFg6fgKfsLV23HK
+  </div>
+  <div class="content-grid">
+    <div class="content-card">
+      <div class="card-label">Summary</div>
+      <p class="card-text">Bestselling author and journalist Malcolm Gladwell revisits and complicates his own landmark concept of the "Tipping Point" — the moment at which an idea, trend, or social behaviour crosses a threshold and spreads exponentially through a population. In this TED talk, Gladwell acknowledges what he believes he got wrong in his original 2000 book, particularly his emphasis on a small number of highly connected individuals (whom he called "connectors") as the primary drivers of social epidemics. He now argues that the structure and nature of the network itself may matter more than any individual within it, updating his original theory with new social science research. His self-critique is intellectually honest and instructive.</p>
+    </div>
+    <div class="content-card">
+      <div class="card-label">My Opinion</div>
+      <p class="card-text">What I found most admirable about this talk was Gladwell's willingness to publicly revise his own celebrated ideas in light of new evidence. This is a quality I believe is essential in any field — the intellectual courage to update one's understanding when confronted with better data. His storytelling ability remains extraordinary; even while correcting himself, he constructs narratives that are gripping and illuminating. The concept of network structure over individual influence has direct applications in my field of technology, where understanding how information spreads through social networks has become one of the defining engineering and social challenges of our time.</p>
+    </div>
+    <div class="content-card opinion-card">
+      <div class="card-label">Reflective Growth — What I Learnt</div>
+      <p class="card-text">Gladwell's talk enriched my vocabulary across sociology, network theory, and rhetorical strategy. The <em>tipping point</em> itself — now a widely used phrase — I understood for the first time in its original sociological precision: the moment when a small cause produces a large, non-linear effect. I encountered <em>exponential spread</em> contrasted with <em>linear spread</em> in a social context, helping me understand viral phenomena in digital environments. The concept of <em>network topology</em> — the shape and structure of connections — was new to me outside of computer science. Gladwell's rhetorical technique of <em>self-correction</em> also taught me that acknowledging error publicly builds rather than undermines credibility.</p>
+      <div class="vocab-grid">
+        <span class="vocab-pill">tipping point</span>
+        <span class="vocab-pill">exponential</span>
+        <span class="vocab-pill">network topology</span>
+        <span class="vocab-pill">non-linear</span>
+        <span class="vocab-pill">self-correction</span>
+      </div>
+    </div>
+  </div>
+  <a href="#hero" class="back-btn">↑ Back to top</a>
+</section>
+
+<!-- CONCLUSION -->
+<section id="conclusion">
+  <h2>Conclusion</h2>
+  <p>
+    Engaging with these ten interview contents from diverse platforms — The Diary of a CEO, TED, BBC HARDtalk, Jay Shetty's On Purpose, The New York Times, and National Geographic — has been a genuinely transformative academic and personal experience. Each conversation opened a window into a different domain: artificial intelligence and its ethical frontiers, intergenerational economic justice, leadership and organisational psychology, environmental science, and the inner architecture of human connection. Beyond subject matter, I observed how skilled communicators adapt their language, tone, and evidence to different audiences — lessons directly applicable to my own development as a communicator in English. The vocabulary I acquired across these sessions — from <em>existential risk</em> and <em>AGI</em> to <em>vulnerability</em>, <em>tipping point</em>, and <em>keystone species</em> — represents not merely a list of new words but a richer conceptual toolkit for engaging with the world's most pressing ideas. I leave this exercise more curious, more linguistically confident, and more conscious of how deeply language shapes thought.
+  </p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  B.A.D.C. Ranaweera · UWU/BET/24/113 · Uva Wellassa University of Sri Lanka · Communicative English E-Portfolio 2026
+</footer>
+
+<script>
+  // Progress bar
+  const bar = document.getElementById('progressBar');
+  window.addEventListener('scroll', () => {
+    const pct = (window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100;
+    bar.style.width = pct + '%';
+  });
+
+  // Floating particles
+  const container = document.getElementById('particles');
+  for (let i = 0; i < 18; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const size = Math.random() * 6 + 3;
+    p.style.cssText = `
+      width:${size}px; height:${size}px;
+      left:${Math.random()*100}%;
+      animation-duration:${10 + Math.random()*15}s;
+      animation-delay:${Math.random()*10}s;
+    `;
+    container.appendChild(p);
+  }
+
+  // Scroll reveal for entry sections
+  const entries = document.querySelectorAll('.entry-section');
+  const observer = new IntersectionObserver((obs) => {
+    obs.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  entries.forEach(e => observer.observe(e));
+</script>
+</body>
+</html>
